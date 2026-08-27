@@ -83,12 +83,12 @@ Marca principal em caixa baixa: **sendflow** em DM Sans Black, com o ponto do `i
 
 **Laranja Solar — #FF5A1F**.
 
-## Decisões de estilo
+## Decisões de estilo — Refação Blue Signal
 
-- Usar fotos ou vídeo de eventos em cenas reais: fila de credenciamento, plateia, equipe no rádio, networking e pós-evento; cada mídia deve comprovar a frase ao lado.
-- Nunca colocar texto diretamente sobre imagem ou vídeo. Todo texto principal fica em uma superfície sólida de carvão, creme, laranja ou azul-cobalto.
-- A hero deve parecer uma cena de evento em movimento, mas a copy precisa continuar legível sem depender da imagem.
-- A seção 2 usa um carrossel horizontal contínuo que mostra uma dor, sua cena e a consequência operacional em cada item.
-- O único nome dominante na interface é **SendFlow**; CTAs, microcopy e assinatura não alternam para “Sendi”.
-- O wordmark `sendflow` usa a esfera laranja como sinal de marca recorrente, acompanhada pelo símbolo de fluxo/ticket em tamanho visível.
-- O laranja solar é reservado para presença, decisão e ação; rosa elétrico e azul-cobalto sustentam a atmosfera e o ritmo editorial.
+- O escopo visível é só a **hero** e a **seção 2 com carrossel contínuo**. Nenhuma seção adicional entra na página.
+- A hero usa mídia de eventos em **tela cheia**, com transição suave e automática entre três cenas reais de plateia, networking e bastidor. A headline é colocada diretamente sobre a mídia, com enquadramento escuro e sombra mínima somente para garantir leitura — sem painel opaco.
+- O azul profundo domina. O amarelo significa decisão e CTA; o vermelho marca tensão; preto e branco quente asseguram contraste. Rosa e laranja ficam fora desta versão.
+- A dupla de fontes é **Bodoni Moda** (impacto editorial) e **Manrope** (leitura operacional). A subheadline cabe em uma única frase curta.
+- O carrossel é de movimento contínuo verdadeiro: seis cards em sequência para permitir loop sem quebra. Cada card tem uma foto que prova a dor narrada.
+- O cursor em desktop é um rastro segmentado com atraso, como uma cobra seguindo o mouse. Em dispositivos touch ou com redução de movimento, ele não aparece.
+- O nome dominante é **SendFlow**. A marca utiliza três barras ascendentes como sinal de fluxo/presença e não alterna para “Sendi”.

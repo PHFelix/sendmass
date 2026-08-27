@@ -1,287 +1,174 @@
 /**
- * Estilo: Afterglow Signal — landing editorial de evento, com carvão, laranja solar,
- * rosa elétrico e azul-cobalto. Headline sempre em superfície sólida; mídia comprova cenas reais.
+ * Direção: Blue Signal — hero full-bleed de eventos, azul dominante, amarelo para decisão,
+ * vermelho para tensão. Só existem hero e trilho contínuo de dores; tipografia editorial e cursor em rastro.
  */
-import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, MoveRight } from "lucide-react";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
-const stories = [
+const heroScenes = [
   {
-    number: "01",
-    eyebrow: "Antes do palco",
-    title: "“Confirmado” não paga cadeira vazia.",
-    copy: "Você não precisa adivinhar quantos coffees pedir. Precisa de uma conversa que faça o inscrito lembrar por que disse que vinha.",
-    image: "/manus-storage/sendflow-card-no-show_6c89a640.jpg",
-    alt: "Cadeiras vazias em uma sala de evento antes de uma palestra",
+    src: "/manus-storage/sendflow-events-hero_b8b35a16.jpg",
+    alt: "Público conversando em um evento corporativo brasileiro iluminado por azul e vermelho",
+    label: "A sala cheia é só o começo",
   },
   {
-    number: "02",
-    eyebrow: "Na porta",
-    title: "A lista certa não mora em cinco abas.",
-    copy: "Quando alguém chega, o time deveria receber o participante. Não abrir a caça ao print do WhatsApp na frente da fila.",
-    image: "/manus-storage/sendflow-card-checkin_74cf492d.jpg",
-    alt: "Participantes chegando a um credenciamento organizado de evento",
+    src: "/manus-storage/sendflow-hero-networking-blue_5d2668d3.jpg",
+    alt: "Profissionais fazendo networking em um evento corporativo com luzes azuis",
+    label: "A conversa continua quando o evento acaba",
   },
   {
-    number: "03",
-    eyebrow: "Depois da última foto",
-    title: "A energia dura mais que o palco.",
-    copy: "O evento acabou. A conversa boa não precisa acabar junto. Conteúdo, convite e próximo passo ainda fazem sentido enquanto tudo está fresco.",
-    image: "/manus-storage/sendflow-card-followup_e0c3d431.jpg",
-    alt: "Produtora fazendo follow-up depois de um evento em processo de desmontagem",
+    src: "/manus-storage/sendflow-hero-stage-blue_a700aa11.jpg",
+    alt: "Produtora observa um auditório cheio antes de uma palestra",
+    label: "Presença é mais do que confirmação",
   },
 ];
 
-const workflow = [
-  ["01", "Prepara", "A comunidade entra sabendo o que vai acontecer e por que vale aparecer."],
-  ["02", "Acompanha", "O time enxerga presença, interesse e conversa sem criar mais uma planilha."],
-  ["03", "Continua", "A próxima mensagem chega com contexto, enquanto o evento ainda mora na cabeça."],
+const painCards = [
+  {
+    tag: "01 / confirmação",
+    title: "A lista disse 300. A sala disse outra coisa.",
+    copy: "Confirmação que não vira presença custa cadeira, coffee e aquele olhar de quem aprovou o orçamento.",
+    src: "/manus-storage/sendflow-card-no-show_6c89a640.jpg",
+    alt: "Cadeiras vazias em uma sala de evento pronta para uma palestra",
+  },
+  {
+    tag: "02 / chegada",
+    title: "A pessoa confirmou. Só não está em lugar nenhum.",
+    copy: "A fila cresce, a equipe abre cinco listas e alguém procura um print no WhatsApp como se fosse investigação.",
+    src: "/manus-storage/sendflow-card-checkin_74cf492d.jpg",
+    alt: "Participantes chegando a um credenciamento de evento profissional",
+  },
+  {
+    tag: "03 / depois",
+    title: "O evento acabou bonito. Segunda veio sem resposta.",
+    copy: "Quem apareceu? Quem se interessou? Com quem falar primeiro? Em 48 horas, a conversa quente já começou a esfriar.",
+    src: "/manus-storage/sendflow-card-followup_e0c3d431.jpg",
+    alt: "Produtora trabalhando no pós-evento enquanto o espaço é desmontado",
+  },
 ];
 
 export default function Home() {
-  const [carouselApi, setCarouselApi] = useState<any>(null);
-  const [carouselPaused, setCarouselPaused] = useState(false);
+  const [activeScene, setActiveScene] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const trailRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
-    if (!carouselApi || carouselPaused) return;
-    const timer = window.setInterval(() => carouselApi.scrollNext(), 3400);
+    if (isPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveScene((scene) => (scene + 1) % heroScenes.length);
+    }, 4800);
     return () => window.clearInterval(timer);
-  }, [carouselApi, carouselPaused]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add("is-visible");
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
+  }, [isPaused]);
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
-    const dot = document.querySelector<HTMLElement>(".cursor-dot");
-    const ring = document.querySelector<HTMLElement>(".cursor-ring");
-    if (!dot || !ring) return;
 
-    let targetX = window.innerWidth / 2;
-    let targetY = window.innerHeight / 2;
-    let currentX = targetX;
-    let currentY = targetY;
+    const trail = trailRefs.current.filter(Boolean) as HTMLSpanElement[];
+    const positions = trail.map(() => ({ x: window.innerWidth / 2, y: window.innerHeight / 2 }));
+    const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     let frame = 0;
 
     const move = (event: PointerEvent) => {
-      targetX = event.clientX;
-      targetY = event.clientY;
-      dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
+      target.x = event.clientX;
+      target.y = event.clientY;
     };
 
     const animate = () => {
-      currentX += (targetX - currentX) * 0.17;
-      currentY += (targetY - currentY) * 0.17;
-      ring.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+      positions.forEach((position, index) => {
+        const leader = index === 0 ? target : positions[index - 1];
+        const speed = index === 0 ? 0.31 : 0.19;
+        position.x += (leader.x - position.x) * speed;
+        position.y += (leader.y - position.y) * speed;
+        const scale = 1 - index * 0.06;
+        trail[index].style.transform = `translate3d(${position.x}px, ${position.y}px, 0) translate(-50%, -50%) scale(${scale})`;
+      });
       frame = window.requestAnimationFrame(animate);
     };
 
-    const enter = () => ring.classList.add("is-active");
-    const leave = () => ring.classList.remove("is-active");
-    const targets = Array.from(document.querySelectorAll("a, button"));
-    targets.forEach((target) => {
-      target.addEventListener("pointerenter", enter);
-      target.addEventListener("pointerleave", leave);
-    });
     window.addEventListener("pointermove", move);
     frame = window.requestAnimationFrame(animate);
-
     return () => {
       window.removeEventListener("pointermove", move);
-      targets.forEach((target) => {
-        target.removeEventListener("pointerenter", enter);
-        target.removeEventListener("pointerleave", leave);
-      });
       window.cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
     <main className="landing-root">
-      <div className="cursor-dot" aria-hidden="true" />
-      <div className="cursor-ring" aria-hidden="true" />
-
-      <section className="hero" id="inicio">
-        <div className="hero-gridline" aria-hidden="true" />
-        <header className="site-header">
-          <a className="brand" href="#inicio" aria-label="SendFlow Eventos, início">
-            <img src="/manus-storage/sendflow-events-mark_a44e0f72.png" alt="" />
-            <span className="brand-name">sendflow</span><span className="brand-dot" aria-hidden="true" />
-            <small>eventos</small>
-          </a>
-
-          <nav className="main-nav" aria-label="Navegação principal">
-            <a href="#sinais">o problema</a>
-            <a href="#fluxo">o fluxo</a>
-            <a href="#conversa">a conversa</a>
-          </nav>
-
-          <a className="header-cta" href="https://sendflow.com.br/#planos" target="_blank" rel="noreferrer">
-            ver SendFlow <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-        </header>
-
-        <div className="hero-layout">
-          <div className="hero-copy-panel">
-            <div className="hero-kicker reveal">
-              <span className="pulse-dot" />
-              Comunidades de evento no WhatsApp, com contexto.
-            </div>
-            <h1 className="hero-title reveal">
-              Seu evento não precisa virar uma <em>planilha cansada</em> na segunda-feira.
-            </h1>
-            <p className="hero-description reveal">
-              O SendFlow ajuda a transformar confirmação, presença e conversa em uma comunidade que continua viva depois que a última foto sobe no grupo.
-            </p>
-            <div className="hero-action reveal">
-              <a className="primary-cta" href="https://sendflow.com.br/#planos" target="_blank" rel="noreferrer">
-                <span>Quero levar o SendFlow para meu próximo evento</span>
-                <MoveRight size={22} aria-hidden="true" />
-              </a>
-              <p>Sem lista fria. Sem mensagem com cara de robô em dia de credenciamento.</p>
-            </div>
-          </div>
-
-          <figure className="hero-media reveal" aria-label="Bastidores de um evento profissional em movimento">
-            <img src="/manus-storage/sendflow-events-hero_b8b35a16.jpg" alt="Profissionais brasileiros em um evento corporativo após uma palestra" />
-            <figcaption className="media-stamp">
-              <span>Depois do check-in</span>
-              <strong>a conversa começa</strong>
-            </figcaption>
-            <div className="media-orbit orbit-one" aria-hidden="true" />
-            <div className="media-orbit orbit-two" aria-hidden="true" />
-          </figure>
-        </div>
-
-        <div className="hero-index" aria-label="Etapas da jornada">
-          <span>01</span><span>antes</span><i />
-          <span>02</span><span>durante</span><i />
-          <span>03</span><span>depois</span>
-        </div>
-      </section>
-
-      <div className="pulse-strip" aria-label="Pontos centrais da página">
-        <div className="pulse-track">
-          <span>presença com contexto</span><b>✦</b>
-          <span>menos caça ao print</span><b>✦</b>
-          <span>pós-evento que continua</span><b>✦</b>
-          <span>comunidade que volta</span><b>✦</b>
-          <span>presença com contexto</span><b>✦</b>
-          <span>menos caça ao print</span><b>✦</b>
-          <span>pós-evento que continua</span><b>✦</b>
-          <span>comunidade que volta</span><b>✦</b>
-        </div>
+      <div className="cursor-snake" aria-hidden="true">
+        {Array.from({ length: 10 }, (_, index) => (
+          <span key={index} ref={(element) => { trailRefs.current[index] = element; }} />
+        ))}
       </div>
 
-      <section className="signals-section" id="sinais">
-        <div className="section-heading reveal">
-          <p className="section-label">O que costuma acontecer</p>
-          <h2>Quem organiza evento já sabe: a parte difícil não é só abrir a porta.</h2>
-          <p className="section-intro">É não perder a pessoa no caminho — nem antes de chegar, nem depois de ir embora.</p>
-        </div>
-
-        <Carousel
-          className="story-carousel reveal"
-          opts={{ align: "start", loop: true }}
-          setApi={setCarouselApi}
-          onMouseEnter={() => setCarouselPaused(true)}
-          onMouseLeave={() => setCarouselPaused(false)}
-          onFocus={() => setCarouselPaused(true)}
-          onBlur={() => setCarouselPaused(false)}
-        >
-          <CarouselContent className="story-track">
-            {stories.map((story) => (
-              <CarouselItem key={story.number} className="story-slide">
-                <article className="story-card">
-                  <div className="story-photo-wrap">
-                    <img src={story.image} alt={story.alt} className="story-photo" />
-                    <span className="story-number">{story.number}</span>
-                  </div>
-                  <div className="story-copy">
-                    <p>{story.eyebrow}</p>
-                    <h3>{story.title}</h3>
-                    <div className="story-divider" />
-                    <span>{story.copy}</span>
-                  </div>
-                </article>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <div className="carousel-controls" aria-label="Controles do carrossel">
-            <CarouselPrevious className="carousel-control carousel-prev" aria-label="Ver história anterior"><ArrowLeft size={18} /></CarouselPrevious>
-            <CarouselNext className="carousel-control carousel-next" aria-label="Ver próxima história"><ArrowRight size={18} /></CarouselNext>
-            <span>o trilho continua — passe o mouse para pausar</span>
-          </div>
-        </Carousel>
-      </section>
-
-      <section className="truth-section">
-        <div className="truth-statement reveal">
-          <p className="section-label">A verdade simples</p>
-          <h2>Grupo cheio é fácil.<br /><em>Grupo vivo</em> é outra história.</h2>
-        </div>
-        <div className="truth-copy reveal">
-          <p>Todo produtor conhece a cena: 400 confirmações, coffee calculado, cadeira montada… e uma sala que parece que perdeu o último metrô.</p>
-          <p>O evento passa, todo mundo diz que foi lindo e, dois dias depois, sobram fotos, três listas diferentes e a pergunta simpática: <strong>“afinal, quem vale chamar agora?”</strong></p>
-          <span className="truth-note">A operação boa não elimina o humano. Ela dá contexto para ele aparecer na hora certa.</span>
-        </div>
-      </section>
-
-      <section className="flow-section" id="fluxo">
-        <div className="flow-header reveal">
-          <p className="section-label">De antes até depois</p>
-          <h2>Uma operação de comunidade que não pede mais heroísmo do seu time.</h2>
-        </div>
-        <div className="workflow-list">
-          {workflow.map(([number, title, copy]) => (
-            <article className="workflow-item reveal" key={number}>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </article>
+      <section className="event-hero" id="inicio" onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
+        <div className="scene-stack" aria-live="polite">
+          {heroScenes.map((scene, index) => (
+            <figure className={`hero-scene ${index === activeScene ? "is-active" : ""}`} key={scene.src}>
+              <img src={scene.src} alt={scene.alt} />
+            </figure>
           ))}
         </div>
-      </section>
 
-      <section className="closing-section" id="conversa">
-        <div className="closing-ribbon" aria-hidden="true">A PRÓXIMA EDIÇÃO NÃO COMEÇA DO ZERO —</div>
-        <div className="closing-copy reveal">
-          <p className="section-label">Na próxima edição</p>
-          <h2>Quando o evento vira comunidade, a próxima edição não começa do zero.</h2>
-          <p>Se a sua operação já sente o peso de confirmar, receber e continuar a conversa, talvez faça sentido olhar o SendFlow por esse ângulo.</p>
-          <a className="closing-cta" href="https://sendflow.com.br/#planos" target="_blank" rel="noreferrer">
-            <span>Quero levar o SendFlow para meu próximo evento</span>
-            <ArrowUpRight size={26} aria-hidden="true" />
+        <header className="hero-nav">
+          <a href="#inicio" className="wordmark" aria-label="SendFlow Eventos, início">
+            <span className="wordmark-mark" aria-hidden="true"><i /><i /><i /></span>
+            <span>sendflow</span>
+          </a>
+          <div className="nav-microcopy">comunidades que seguem<br />depois do evento</div>
+          <a href="#dores" className="nav-scroll">ver as dores <ArrowDownRight size={17} aria-hidden="true" /></a>
+        </header>
+
+        <div className="hero-copy">
+          <p className="eyebrow"><span /> para quem organiza eventos recorrentes</p>
+          <h1>Antes de pedir<br />300 coffees,<br />você precisa saber<br />quem realmente vem.</h1>
+          <p className="hero-subheadline">Confirmar não é aparecer.</p>
+          <p className="hero-detail">E quem aparece não pode virar um nome perdido na planilha na segunda. O SendFlow organiza a conversa antes, durante e logo depois do evento.</p>
+          <a className="hero-cta" href="https://sendflow.com.br/#planos" target="_blank" rel="noreferrer">
+            <span>Quero ver o SendFlow em ação</span><ArrowUpRight size={20} aria-hidden="true" />
           </a>
         </div>
-        <div className="closing-mark reveal" aria-hidden="true">
-          <img src="/manus-storage/sendflow-events-mark_a44e0f72.png" alt="" />
+
+        <div className="hero-bottom">
+          <div className="scene-controls" aria-label="Cenas da hero">
+            {heroScenes.map((scene, index) => (
+              <button key={scene.label} className={index === activeScene ? "is-active" : ""} onClick={() => setActiveScene(index)} aria-label={`Mostrar cena ${index + 1}: ${scene.label}`}>
+                <b>0{index + 1}</b><span>{scene.label}</span>
+              </button>
+            ))}
+          </div>
+          <p className="hero-aside">role ou mexa o mouse.<br />a página também responde.</p>
         </div>
       </section>
 
-      <footer className="site-footer">
-        <span>SendFlow / Eventos</span>
-        <span>Protótipo estratégico de nicho · 2026</span>
-        <a href="#inicio">voltar ao começo ↑</a>
-      </footer>
+      <section className="pain-section" id="dores">
+        <div className="pain-heading">
+          <p className="section-kicker">a dor não é falta de inscrito</p>
+          <h2>É perder a pessoa<br /><em>entre o “eu vou” e o depois.</em></h2>
+          <p>O produtor já sabe fazer o evento acontecer. O que escapa é saber quem veio de verdade e com quem falar enquanto o evento ainda está vivo na cabeça.</p>
+        </div>
+
+        <div className="marquee-frame" aria-label="Carrossel contínuo de dores do público de eventos">
+          <div className="marquee-track">
+            {[...painCards, ...painCards].map((card, index) => (
+              <article className="pain-card" key={`${card.tag}-${index}`} aria-hidden={index >= painCards.length}>
+                <img src={card.src} alt={index < painCards.length ? card.alt : ""} />
+                <div className="pain-card-content">
+                  <p>{card.tag}</p>
+                  <h3>{card.title}</h3>
+                  <span>{card.copy}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="pain-footnote">
+          <span>passa o mouse para pausar</span>
+          <i />
+          <span>arrasta para pensar melhor</span>
+        </div>
+      </section>
     </main>
   );
 }
