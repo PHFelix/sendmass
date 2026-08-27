@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-const whatsappUrl = "https://wa.me/5518998084440?text=Oi%2C%20Paulo.%20Quero%20ver%20o%20Sendaizap%20em%20a%C3%A7%C3%A3o%20no%20meu%20pr%C3%B3ximo%20evento.";
+const whatsappUrl = "https://wa.me/5518998084440?text=Oi%2C%20Paulo.%20Quero%20ver%20o%20send.aizap%20em%20a%C3%A7%C3%A3o%20no%20meu%20pr%C3%B3ximo%20evento.";
 
 const sendaizapFeatures = [
   "grupos e comunidades",
@@ -110,17 +110,22 @@ export default function Home() {
     const root = storyRef.current;
     if (!root) return;
     const steps = Array.from(root.querySelectorAll<HTMLElement>("[data-story-step]"));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const step = entry.target as HTMLElement;
-          if (entry.isIntersecting) setActiveStory(Number(step.dataset.storyStep));
-        });
-      },
-      { rootMargin: "-27% 0px -48% 0px", threshold: 0.06 },
-    );
-    steps.forEach((step) => observer.observe(step));
-    return () => observer.disconnect();
+    let frame = 0;
+    const syncStory = () => {
+      const anchor = window.innerHeight * 0.47;
+      let nextIndex = 0;
+      let closestDistance = Number.POSITIVE_INFINITY;
+      steps.forEach((step, index) => {
+        const distance = Math.abs(step.getBoundingClientRect().top - anchor);
+        if (distance < closestDistance) { closestDistance = distance; nextIndex = index; }
+      });
+      setActiveStory(nextIndex);
+    };
+    const onScroll = () => { window.cancelAnimationFrame(frame); frame = window.requestAnimationFrame(syncStory); };
+    syncStory();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); window.cancelAnimationFrame(frame); };
   }, []);
 
   return (
@@ -131,32 +136,32 @@ export default function Home() {
 
       <section className="event-hero" id="inicio">
         <div className="hero-media" aria-hidden="true">
-          <img className="hero-scene" src="/manus-storage/sendaizap-hero-mobilizacao_8c57dad7.jpg" alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-          <img className="hero-scene" src="/manus-storage/sendaizap-hero-participacao_6729e210.jpg" alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-          <img className="hero-scene" src="/manus-storage/sendaizap-hero-comunidade_e35e3de1.jpg" alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+          <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/manus-storage/sendaizap-hero-mobilizacao_8c57dad7.jpg" onError={(event) => { event.currentTarget.style.display = "none"; }}>
+            <source src="/manus-storage/sendaizap-hero-loop_844c674c.mp4" type="video/mp4" />
+          </video>
         </div>
         <div className="hero-shade" aria-hidden="true" />
 
         <header className="hero-nav">
-          <a href="#inicio" className="wordmark" aria-label="Sendaizap, início">
+          <a href="#inicio" className="wordmark" aria-label="send.aizap, início">
             <span className="wordmark-mark" aria-hidden="true"><i /><i /><i /></span>
-            <span>sendaizap</span>
+            <span>send<span className="wordmark-dot">.</span>aizap</span>
           </a>
         </header>
 
         <div className="hero-content">
           <h1>O evento de hoje<br />enche a sala<br />de <strong>amanhã.</strong></h1>
-          <p className="hero-subheadline">O Sendaizap organiza confirmações, conversas e sinais de interesse no WhatsApp para o seu evento virar uma comunidade que volta, indica e já quer saber do próximo.</p>
+          <p className="hero-subheadline">O <strong>send.aizap</strong> organiza confirmações, conversas e sinais de interesse no WhatsApp para o seu evento virar uma comunidade que volta, indica e já quer saber do próximo.</p>
         </div>
 
         <div className="hero-footer">
-          <div className="feature-rail" aria-label="Funcionalidades públicas do Sendaizap">
-            <p>o Sendaizap ajuda com</p>
+          <div className="feature-rail" aria-label="Funcionalidades públicas do send.aizap">
+            <p>o <strong>send.aizap</strong> ajuda com</p>
             <div className="feature-track">
               {[...sendaizapFeatures, ...sendaizapFeatures].map((feature, index) => <span key={`${feature}-${index}`}><b>•</b>{feature}</span>)}
             </div>
           </div>
-          <a className="hero-cta hero-footer-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Quero ver o Sendaizap em ação</span><ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a className="hero-cta hero-footer-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Quero ver o send.aizap em ação</span><ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
       </section>
 
@@ -184,8 +189,8 @@ export default function Home() {
 
       <section className="story-section" ref={storyRef} id="como-funciona">
         <div className="story-intro">
-          <p>O evento não termina na última foto</p>
-          <h2>Ele continua quando o time sabe<br />o que fazer <em>com quem apareceu.</em></h2>
+          <p>o evento não termina na última foto</p>
+          <h2>Ele continua quando o time sabe<br />o que fazer <em>com quem <strong>apareceu.</strong></em></h2>
         </div>
 
         <div className="story-layout">
@@ -222,7 +227,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="story-outro"><p>O seu evento já faz a parte difícil: reúne as pessoas certas. O Sendaizap entra para a conversa continuar depois.</p><a className="story-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Ver o Sendaizap no próximo evento</span><ArrowUpRight size={17} aria-hidden="true" /></a></div>
+        <div className="story-outro"><p>O seu evento já faz a parte difícil: reúne as pessoas certas. O <strong>send.aizap</strong> entra para a conversa continuar depois.</p><a className="story-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Ver o send.aizap no próximo evento</span><ArrowUpRight size={17} aria-hidden="true" /></a></div>
       </section>
     </main>
   );

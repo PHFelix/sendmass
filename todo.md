@@ -82,3 +82,15 @@
 - [x] Verificar e substituir a cena da hero que falha ao carregar por mídia estável e coerente com a narrativa.
 - [x] Corrigir o espaçamento, a fonte e o contraste da frase de abertura da seção 2 para leitura confortável em desktop e mobile.
 - [x] Validar a transição das três cenas e a hierarquia da hero em desktop e celular antes da entrega.
+
+## Estabilização send.aizap — vídeo, contraste e sincronização
+
+- [x] Substituir as três imagens animadas da hero por um único vídeo gerado de até 5 segundos, otimizado e em loop.
+- [x] Trocar toda a assinatura visível da marca para `send.aizap`.
+- [x] Redesenhar o CTA da hero e o CTA final como links/botões compactos, com alto contraste e texto mais legível.
+- [x] Aumentar o contraste e o tamanho mínimo das microcopies auxiliares nas três seções.
+- [x] Substituir a fonte ou o estilo que faz a frase de abertura da seção 3 se sobrepor e comprometer a leitura.
+- [x] Aplicar ênfase pontual a palavras-chave com cor, sublinhado ou peso, sem poluir a copy.
+- [x] Corrigir o observador de scroll para que texto ativo e imagem ativa da seção 3 avancem em conjunto.
+- [x] Adicionar fundo sólido de contraste ao rodapé final da seção 3 e manter texto e CTA legíveis.
+- [x] Validar vídeo, hero, seção 3 e rodapé em desktop e mobile sem cortes ou falhas de mídia.
