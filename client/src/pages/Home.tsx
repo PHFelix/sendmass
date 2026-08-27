@@ -186,8 +186,8 @@ export default function Home() {
           </div>
         </div>
         <div className="pain-footer">
-          <p>Se a operação já está cansada de cruzar lista, confirmação e conversa manualmente, a próxima edição pode começar diferente.</p>
-          <a className="section-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Falar no WhatsApp</span></a>
+          <p style={{fontSize: '14px'}}>Se a operação já está cansada de cruzar lista, confirmação e conversa manualmente, a próxima edição pode começar diferente.</p>
+          <a className="section-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Ver o sendmass em ação</span></a>
         </div>
       </section>
 
@@ -231,7 +231,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="story-outro"><p>O seu evento já faz a parte difícil: reúne as pessoas certas. O <strong>sendmass</strong> entra para a conversa continuar depois.</p><a className="story-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Ver o sendmass no próximo evento</span></a></div>
+        <div className="story-outro" style={{fontSize: '16px'}}><p style={{fontSize: '16px'}}>O seu evento já faz a parte difícil: reúne as pessoas certas.<br />O <strong style={{fontSize: '16px'}}>sendmass</strong> entra para a conversa continuar depois.</p><a className="story-cta" href={whatsappUrl} target="_blank" rel="noreferrer" style={{fontSize: '16px'}}><span style={{fontSize: '16px'}}>Usar o sendmass no seus eventos</span></a></div>
       </section>
     </main>
   );
