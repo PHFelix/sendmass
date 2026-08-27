@@ -110,3 +110,24 @@
 - [x] Substituir as quatro imagens da seção 3 por fotografias únicas e de boa resolução que comprovem cada copy, sem repetir imagens da hero ou entre capítulos.
 - [x] Remover setas dos CTAs, elevar levemente o tamanho dos textos de ação e preservar a área visual compacta dos elementos.
 - [x] Fazer revisão integral da página móvel, garantindo centralização, proporção e ausência de cortes em textos, imagens, trilhos e CTAs.
+
+## Hero sendmass — controles e desempenho
+
+- [x] Adicionar botões discretos e legíveis no canto superior direito da hero, mantendo o último como CTA com animação leve.
+- [x] Substituir a primeira foto da hero por uma imagem documental de evento que não tenha aparência de imagem gerada.
+- [x] Ajustar a versão mobile para acomodar os novos controles sem ocultar ou cortar a hero.
+- [ ] Executar auditoria de performance e buscar pontuação acima de 90 no PageSpeed, registrando o resultado real.
+
+## Hero sendmass — seleção documental de eventos comerciais
+
+- [x] Descartar as quatro cenas atuais da hero que não atendem ao briefing visual.
+- [ ] Selecionar quatro fotos gratuitas, reais e documentais de eventos comerciais: visão da organização, credenciamento, palestra/plateia e networking.
+- [x] Garantir que nenhuma cena mostre casal, estética de banco genérico ou aparência de imagem gerada.
+- [x] Otimizar e publicar as quatro cenas, sem reutilizar as fotos da seção narrativa.
+- [x] Validar desktop e mobile com a nova sequência antes de medir o desempenho de produção.
+
+## Hero sendmass — contexto brasileiro
+
+- [x] Selecionar quatro fotos documentais de eventos brasileiros, com pessoas, cenário e linguagem visual compatíveis com o mercado local.
+- [x] Substituir integralmente a sequência comercial genérica atual, preservando somente a composição, os controles e a transição já aprovados.
+- [x] Confirmar no desktop e no mobile que a hero comunica um evento brasileiro profissional sem casal ou imagem com aparência gerada.

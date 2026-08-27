@@ -1,11 +1,10 @@
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
+/* Direção sendmass: esta landing mantém apenas a rota pública essencial para reduzir o JavaScript inicial. */
 import { Route, Switch } from "wouter";
-import ErrorBoundary from "./components/ErrorBoundary";
-import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 
+function NotFound() {
+  return <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "24px", background: "#061225", color: "#f7f5ee", fontFamily: "Manrope, Arial, sans-serif" }}><a href="/" style={{ borderBottom: "1px solid #d8ff68", color: "#d8ff68", fontWeight: 800 }}>Voltar para a sendmass</a></main>;
+}
 
 function Router() {
   return (
@@ -18,24 +17,9 @@ function Router() {
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
-    <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
+    <Router />
   );
 }
 

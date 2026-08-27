@@ -16,10 +16,10 @@ const sendmassFeatures = [
 ];
 
 const heroScenes = [
-  "/manus-storage/hero-01-sala-cheia_6e574abd.jpg",
-  "/manus-storage/hero-02-sala-azul_3c73c408.jpg",
-  "/manus-storage/hero-03-palestrante_61295213.jpg",
-  "/manus-storage/hero-04-conexoes_ca6f32b7.jpg",
+  "/manus-storage/01-organizacao-brasil_2df722a5.jpg",
+  "/manus-storage/02-plateia-brasil_e9631eaa.jpg",
+  "/manus-storage/03-palco-brasil_a34d01b4.jpg",
+  "/manus-storage/04-comunidade-brasil_1c83ed61.jpg",
 ];
 
 const painCards = [
@@ -89,6 +89,12 @@ export default function Home() {
   const trailRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const storyRef = useRef<HTMLElement | null>(null);
   const [activeStory, setActiveStory] = useState(0);
+  const [heroSequenceReady, setHeroSequenceReady] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setHeroSequenceReady(true), 1400);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -142,7 +148,7 @@ export default function Home() {
 
       <section className="event-hero" id="inicio">
         <div className="hero-media" aria-hidden="true">
-          {heroScenes.map((src, index) => <img className="hero-scene-image" src={src} alt="" key={src} fetchPriority={index === 0 ? "high" : "auto"} />)}
+          {heroScenes.map((src, index) => <img className="hero-scene-image" src={index === 0 || heroSequenceReady ? src : undefined} alt="" key={src} fetchPriority={index === 0 ? "high" : "low"} loading={index === 0 ? "eager" : "lazy"} decoding="async" />)}
         </div>
         <div className="hero-shade" aria-hidden="true" />
 
@@ -151,6 +157,11 @@ export default function Home() {
             <span className="wordmark-mark" aria-hidden="true"><i /><i /><i /></span>
             <span>sendmass</span>
           </a>
+          <nav className="hero-actions" aria-label="Navegação principal">
+            <a href="#dores" className="hero-nav-link">O que muda</a>
+            <a href="#como-funciona" className="hero-nav-link">Como funciona</a>
+            <a href={whatsappUrl} className="hero-nav-cta" target="_blank" rel="noreferrer">Ver em ação</a>
+          </nav>
         </header>
 
         <div className="hero-content">
