@@ -3,11 +3,11 @@
  * hierarquia sans premium e um único ponto de ação. A seção 2 preserva o carrossel aprovado.
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-const whatsappUrl = "https://wa.me/5518998084440?text=Oi%2C%20Paulo.%20Quero%20entender%20como%20o%20SendFlow%20pode%20ajudar%20no%20meu%20pr%C3%B3ximo%20evento.";
+const whatsappUrl = "https://wa.me/5518998084440?text=Oi%2C%20Paulo.%20Quero%20ver%20o%20Sendaizap%20em%20a%C3%A7%C3%A3o%20no%20meu%20pr%C3%B3ximo%20evento.";
 
-const sendflowFeatures = [
+const sendaizapFeatures = [
   "grupos e comunidades",
   "criação automática de grupos",
   "mensagens e agendamentos",
@@ -131,43 +131,39 @@ export default function Home() {
 
       <section className="event-hero" id="inicio">
         <div className="hero-media" aria-hidden="true">
-          <img className="hero-scene" src="/manus-storage/sendflow-hero-checkin_43db464d.jpeg" alt="" />
-          <img className="hero-scene" src="/manus-storage/sendflow-hero-conference_50fe803c.jpeg" alt="" />
-          <img className="hero-scene" src="/manus-storage/sendflow-hero-networking_bab0ad37.jpeg" alt="" />
+          <img className="hero-scene" src="/manus-storage/sendaizap-hero-mobilizacao_8c57dad7.jpg" alt="" />
+          <img className="hero-scene" src="/manus-storage/sendaizap-hero-participacao_6729e210.jpg" alt="" />
+          <img className="hero-scene" src="/manus-storage/sendaizap-hero-comunidade_e35e3de1.jpg" alt="" />
         </div>
         <div className="hero-shade" aria-hidden="true" />
 
         <header className="hero-nav">
-          <a href="#inicio" className="wordmark" aria-label="SendFlow, início">
+          <a href="#inicio" className="wordmark" aria-label="Sendaizap, início">
             <span className="wordmark-mark" aria-hidden="true"><i /><i /><i /></span>
-            <span>sendflow</span>
+            <span>sendaizap</span>
           </a>
         </header>
 
         <div className="hero-content">
-          <h1>Quando o palco apaga,<br />sua melhor oportunidade<br />não pode apagar <strong>junto.</strong></h1>
-          <p className="hero-subheadline">O SendFlow transforma presença, participação e interesse em comunidade e próximas conversas — enquanto o evento ainda está vivo na cabeça.</p>
+          <h1>Faça a próxima edição<br />começar antes da atual<br /><strong>acabar.</strong></h1>
+          <p className="hero-subheadline">O Sendaizap organiza confirmações, conversas e sinais de interesse no WhatsApp para o seu evento virar uma comunidade que volta, indica e já quer saber do próximo.</p>
         </div>
 
         <div className="hero-footer">
-          <a className="hero-cta hero-footer-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
-            <MessageCircle size={18} aria-hidden="true" />
-            <span>Quero ver o SendFlow em ação</span>
-            <ArrowUpRight size={20} aria-hidden="true" />
-          </a>
-          <div className="feature-rail" aria-label="Funcionalidades públicas do SendFlow">
-            <p>o SendFlow cuida de</p>
+          <div className="feature-rail" aria-label="Funcionalidades públicas do Sendaizap">
+            <p>o Sendaizap ajuda com</p>
             <div className="feature-track">
-              {[...sendflowFeatures, ...sendflowFeatures].map((feature, index) => <span key={`${feature}-${index}`}><b>•</b>{feature}</span>)}
+              {[...sendaizapFeatures, ...sendaizapFeatures].map((feature, index) => <span key={`${feature}-${index}`}><b>•</b>{feature}</span>)}
             </div>
           </div>
+          <a className="hero-cta hero-footer-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Quero ver o Sendaizap em ação</span><ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
       </section>
 
       <section className="pain-section" id="dores">
         <div className="pain-heading">
-          <p className="section-kicker">a dor não é falta de inscrito</p>
-          <h2>É perder a pessoa<br /><em>entre o “eu vou” e o depois.</em></h2>
+          <p className="section-kicker">o problema começa depois da confirmação</p>
+          <h2>Quando a conversa esfria,<br /><em>a próxima edição começa do zero.</em></h2>
           <p>O produtor já sabe fazer o evento acontecer. O que escapa é saber quem veio de verdade e com quem falar enquanto o evento ainda está vivo na cabeça.</p>
         </div>
         <div className="marquee-frame" aria-label="Carrossel contínuo de dores do público de eventos">
@@ -226,6 +222,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <div className="story-outro"><p>O seu evento já faz a parte difícil: reúne as pessoas certas. O Sendaizap entra para a conversa continuar depois.</p><a className="story-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Ver o Sendaizap no próximo evento</span><ArrowUpRight size={17} aria-hidden="true" /></a></div>
       </section>
     </main>
   );

@@ -60,3 +60,16 @@
 - [x] Exibir texto à esquerda e imagem à direita em desktop, mantendo a imagem fixa e alternando a cena conforme a rolagem.
 - [x] Adaptar o comportamento para mobile sem sobreposição, corte de texto ou imagem fora de proporção.
 - [x] Manter a seção como extensão da narrativa visual, não como grade de cards SaaS.
+
+## Sendaizap — nova marca, promessa e acabamento
+
+- [x] Substituir todos os usos visíveis de SendFlow por Sendaizap, mantendo a coerência da marca em hero, trilhos e CTAs.
+- [x] Trocar a hero fotográfica atual por três cenas geradas especificamente para desejos e dores reais: mobilização, participação e continuidade de comunidade.
+- [x] Usar a promessa central de desejo na hero: transformar cada evento em uma comunidade que volta, indica e chega mais pronta para a próxima edição.
+- [x] Escrever uma subheadline curta que explique como o Sendaizap organiza conversas e sinais de interesse pelo WhatsApp.
+- [x] Subir headline e subheadline na hero para liberar a primeira dobra ao trilho contínuo.
+- [x] Trocar o bloco grande do CTA por um elemento discreto e premium no rodapé da hero, com o texto “Quero ver o Sendaizap em ação”.
+- [x] Manter o link de CTA abrindo diretamente a conversa no WhatsApp do Paulo.
+- [x] Reduzir e refinar os índices sobrepostos nas imagens da seção 3.
+- [x] Incluir um CTA discreto e premium ao final da terceira seção, com o mesmo destino de WhatsApp.
+- [x] Validar a versão mobile sem corte de tipografia, mídia, CTA ou seção narrativa.
