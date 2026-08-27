@@ -73,3 +73,12 @@
 - [x] Reduzir e refinar os índices sobrepostos nas imagens da seção 3.
 - [x] Incluir um CTA discreto e premium ao final da terceira seção, com o mesmo destino de WhatsApp.
 - [x] Validar a versão mobile sem corte de tipografia, mídia, CTA ou seção narrativa.
+
+## Acabamento de mensagem, CTA e mídia
+
+- [x] Substituir a headline da hero por uma promessa de desejo mais direta e chamativa, sem usar “edição” como palavra central.
+- [x] Manter a subheadline atual como base, ajustando somente o necessário para coerência com a nova headline.
+- [x] Reduzir a largura e a presença visual do elemento de CTA no rodapé da hero, aumentando a legibilidade do texto do CTA.
+- [x] Verificar e substituir a cena da hero que falha ao carregar por mídia estável e coerente com a narrativa.
+- [x] Corrigir o espaçamento, a fonte e o contraste da frase de abertura da seção 2 para leitura confortável em desktop e mobile.
+- [x] Validar a transição das três cenas e a hierarquia da hero em desktop e celular antes da entrega.

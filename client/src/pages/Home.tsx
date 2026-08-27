@@ -131,9 +131,9 @@ export default function Home() {
 
       <section className="event-hero" id="inicio">
         <div className="hero-media" aria-hidden="true">
-          <img className="hero-scene" src="/manus-storage/sendaizap-hero-mobilizacao_8c57dad7.jpg" alt="" />
-          <img className="hero-scene" src="/manus-storage/sendaizap-hero-participacao_6729e210.jpg" alt="" />
-          <img className="hero-scene" src="/manus-storage/sendaizap-hero-comunidade_e35e3de1.jpg" alt="" />
+          <img className="hero-scene" src="/manus-storage/sendaizap-hero-mobilizacao_8c57dad7.jpg" alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+          <img className="hero-scene" src="/manus-storage/sendaizap-hero-participacao_6729e210.jpg" alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+          <img className="hero-scene" src="/manus-storage/sendaizap-hero-comunidade_e35e3de1.jpg" alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} />
         </div>
         <div className="hero-shade" aria-hidden="true" />
 
@@ -145,7 +145,7 @@ export default function Home() {
         </header>
 
         <div className="hero-content">
-          <h1>Faça a próxima edição<br />começar antes da atual<br /><strong>acabar.</strong></h1>
+          <h1>O evento de hoje<br />enche a sala<br />de <strong>amanhã.</strong></h1>
           <p className="hero-subheadline">O Sendaizap organiza confirmações, conversas e sinais de interesse no WhatsApp para o seu evento virar uma comunidade que volta, indica e já quer saber do próximo.</p>
         </div>
 
