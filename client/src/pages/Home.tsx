@@ -5,15 +5,22 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-const whatsappUrl = "https://wa.me/5518998084440?text=Oi%2C%20Paulo.%20Quero%20ver%20o%20send.aizap%20em%20a%C3%A7%C3%A3o%20no%20meu%20pr%C3%B3ximo%20evento.";
+const whatsappUrl = "https://wa.me/5518998084440?text=Oi%2C%20Paulo.%20Quero%20ver%20o%20sendmass%20em%20a%C3%A7%C3%A3o%20no%20meu%20pr%C3%B3ximo%20evento.";
 
-const sendaizapFeatures = [
+const sendmassFeatures = [
   "grupos e comunidades",
   "criação automática de grupos",
   "mensagens e agendamentos",
   "enquetes em tempo real",
   "lead scoring",
   "listas exportáveis",
+];
+
+const heroScenes = [
+  "/manus-storage/01-credenciamento_2963c618.jpg",
+  "/manus-storage/02-chegada_967b50c5.jpg",
+  "/manus-storage/03-presenca_25c6367c.jpg",
+  "/manus-storage/04-comunidade_ca09382e.jpg",
 ];
 
 const painCards = [
@@ -136,32 +143,30 @@ export default function Home() {
 
       <section className="event-hero" id="inicio">
         <div className="hero-media" aria-hidden="true">
-          <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/manus-storage/sendaizap-hero-mobilizacao_8c57dad7.jpg" onError={(event) => { event.currentTarget.style.display = "none"; }}>
-            <source src="/manus-storage/sendaizap-hero-loop_844c674c.mp4" type="video/mp4" />
-          </video>
+          {heroScenes.map((src, index) => <img className="hero-scene-image" src={src} alt="" key={src} fetchPriority={index === 0 ? "high" : "auto"} />)}
         </div>
         <div className="hero-shade" aria-hidden="true" />
 
         <header className="hero-nav">
-          <a href="#inicio" className="wordmark" aria-label="send.aizap, início">
+          <a href="#inicio" className="wordmark" aria-label="sendmass, início">
             <span className="wordmark-mark" aria-hidden="true"><i /><i /><i /></span>
-            <span>send<span className="wordmark-dot">.</span>aizap</span>
+            <span>sendmass</span>
           </a>
         </header>
 
         <div className="hero-content">
           <h1>O evento de hoje<br />enche a sala<br />de <strong>amanhã.</strong></h1>
-          <p className="hero-subheadline">O <strong>send.aizap</strong> organiza confirmações, conversas e sinais de interesse no WhatsApp para o seu evento virar uma comunidade que volta, indica e já quer saber do próximo.</p>
+          <p className="hero-subheadline">O <strong>sendmass</strong> organiza confirmações, conversas e sinais de interesse no WhatsApp para o seu evento virar uma comunidade que volta, indica e já quer saber do próximo.</p>
+          <a className="hero-cta hero-content-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Quero ver o sendmass em ação</span><ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
 
         <div className="hero-footer">
-          <div className="feature-rail" aria-label="Funcionalidades públicas do send.aizap">
-            <p>o <strong>send.aizap</strong> ajuda com</p>
+          <div className="feature-rail" aria-label="Funcionalidades públicas do sendmass">
+            <p>o <strong>sendmass</strong> ajuda com</p>
             <div className="feature-track">
-              {[...sendaizapFeatures, ...sendaizapFeatures].map((feature, index) => <span key={`${feature}-${index}`}><b>•</b>{feature}</span>)}
+              {[...sendmassFeatures, ...sendmassFeatures].map((feature, index) => <span key={`${feature}-${index}`}><b>•</b>{feature}</span>)}
             </div>
           </div>
-          <a className="hero-cta hero-footer-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Quero ver o send.aizap em ação</span><ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
       </section>
 
@@ -190,7 +195,7 @@ export default function Home() {
       <section className="story-section" ref={storyRef} id="como-funciona">
         <div className="story-intro">
           <p>o evento não termina na última foto</p>
-          <h2>Ele continua quando o time sabe<br />o que fazer <em>com quem <strong>apareceu.</strong></em></h2>
+          <h2>Ele continua quando o time sabe<br />o que fazer com <em><strong>quem apareceu.</strong></em></h2>
         </div>
 
         <div className="story-layout">
@@ -227,7 +232,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="story-outro"><p>O seu evento já faz a parte difícil: reúne as pessoas certas. O <strong>send.aizap</strong> entra para a conversa continuar depois.</p><a className="story-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Ver o send.aizap no próximo evento</span><ArrowUpRight size={17} aria-hidden="true" /></a></div>
+        <div className="story-outro"><p>O seu evento já faz a parte difícil: reúne as pessoas certas. O <strong>sendmass</strong> entra para a conversa continuar depois.</p><a className="story-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Ver o sendmass no próximo evento</span><ArrowUpRight size={17} aria-hidden="true" /></a></div>
       </section>
     </main>
   );

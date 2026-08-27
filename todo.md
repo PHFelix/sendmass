@@ -94,3 +94,11 @@
 - [x] Corrigir o observador de scroll para que texto ativo e imagem ativa da seção 3 avancem em conjunto.
 - [x] Adicionar fundo sólido de contraste ao rodapé final da seção 3 e manter texto e CTA legíveis.
 - [x] Validar vídeo, hero, seção 3 e rodapé em desktop e mobile sem cortes ou falhas de mídia.
+
+## Hero sendmass — sequência editorial leve
+
+- [x] Selecionar quatro imagens profissionais de eventos coerentes com a promessa da hero: mobilização, chegada, participação e continuidade.
+- [x] Publicar imagens comprimidas no storage e evitar mídia externa ou downloads que aumentem o peso da primeira dobra.
+- [x] Aplicar sequência automática de quatro cenas com dissolução editorial, zoom sutil e movimento contínuo, sem cortes bruscos ou estética genérica.
+- [x] Manter headline e subheadline legíveis sobre todas as cenas por meio de enquadramento e camada de contraste discreta.
+- [x] Validar o carregamento, a transição e a primeira dobra em desktop e mobile.
