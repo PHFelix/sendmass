@@ -3,7 +3,6 @@
  * hierarquia sans premium e um único ponto de ação. A seção 2 preserva o carrossel aprovado.
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 
 const whatsappUrl = "https://wa.me/5518998084440?text=Oi%2C%20Paulo.%20Quero%20ver%20o%20sendmass%20em%20a%C3%A7%C3%A3o%20no%20meu%20pr%C3%B3ximo%20evento.";
 
@@ -17,10 +16,10 @@ const sendmassFeatures = [
 ];
 
 const heroScenes = [
-  "/manus-storage/01-credenciamento_2963c618.jpg",
-  "/manus-storage/02-chegada_967b50c5.jpg",
-  "/manus-storage/03-presenca_25c6367c.jpg",
-  "/manus-storage/04-comunidade_ca09382e.jpg",
+  "/manus-storage/hero-01-sala-cheia_6e574abd.jpg",
+  "/manus-storage/hero-02-sala-azul_3c73c408.jpg",
+  "/manus-storage/hero-03-palestrante_61295213.jpg",
+  "/manus-storage/hero-04-conexoes_ca6f32b7.jpg",
 ];
 
 const painCards = [
@@ -54,8 +53,8 @@ const storySteps = [
     title: "A confirmação não pode morrer no print.",
     copy: "Antes do evento começar, o time já precisa saber quem confirmou, quem sumiu e quem merece um lembrete sem parecer cobrança de boleto vencido.",
     note: "Menos adivinhação. Mais gente certa na sala.",
-    src: "/manus-storage/sendflow-section3-checkin_d53bea01.jpeg",
-    alt: "Profissionais realizando credenciamento em evento corporativo",
+    src: "/manus-storage/story-01-confirmacao_c8bb30e6.jpg",
+    alt: "Equipe organizando credenciais no credenciamento de um evento",
   },
   {
     number: "02",
@@ -63,8 +62,8 @@ const storySteps = [
     title: "Interesse bom aparece no detalhe.",
     copy: "Pergunta feita, enquete respondida, participante ativo no grupo. É ali que alguém levanta a mão — só que sem tocar sino no palco.",
     note: "Participação deixa de ser sensação e vira sinal.",
-    src: "/manus-storage/sendflow-section3-audience_3865638c.jpeg",
-    alt: "Participantes atentos a uma apresentação em um evento",
+    src: "/manus-storage/story-02-participacao_3a744d47.jpg",
+    alt: "Plateia participando de uma apresentação em evento profissional",
   },
   {
     number: "03",
@@ -72,8 +71,8 @@ const storySteps = [
     title: "O follow-up não pode esperar a ressaca da segunda.",
     copy: "Nas primeiras horas depois do evento, a conversa ainda está quente. Se o time demora, vira aquele “vamos marcar” que vai morar no calendário do nunca.",
     note: "Presença e intenção organizadas enquanto ainda importam.",
-    src: "/manus-storage/sendflow-section3-followup_d7503f40.jpeg",
-    alt: "Equipe discutindo dados e ações após uma reunião",
+    src: "/manus-storage/story-03-followup_bb5dbcee.jpg",
+    alt: "Equipe discutindo os próximos passos em frente a um laptop",
   },
   {
     number: "04",
@@ -81,8 +80,8 @@ const storySteps = [
     title: "Comunidade boa vende antes do anúncio.",
     copy: "Quando o relacionamento continua, a próxima edição não começa do zero. Começa com gente que já participou, respondeu, indicou e quer saber o que vem depois.",
     note: "O evento vira relacionamento, não só data no calendário.",
-    src: "/manus-storage/sendflow-section3-community_b9605109.jpeg",
-    alt: "Profissionais conversando durante um momento de networking",
+    src: "/manus-storage/story-04-comunidade_b3ad28b4.jpg",
+    alt: "Profissionais conversando em um momento de networking com credenciais",
   },
 ];
 
@@ -157,7 +156,7 @@ export default function Home() {
         <div className="hero-content">
           <h1>O evento de hoje<br />enche a sala<br />de <strong>amanhã.</strong></h1>
           <p className="hero-subheadline">O <strong>sendmass</strong> organiza confirmações, conversas e sinais de interesse no WhatsApp para o seu evento virar uma comunidade que volta, indica e já quer saber do próximo.</p>
-          <a className="hero-cta hero-content-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Quero ver o sendmass em ação</span><ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a className="hero-cta hero-content-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Quero ver o sendmass em ação</span></a>
         </div>
 
         <div className="hero-footer">
@@ -188,7 +187,7 @@ export default function Home() {
         </div>
         <div className="pain-footer">
           <p>Se a operação já está cansada de cruzar lista, confirmação e conversa manualmente, a próxima edição pode começar diferente.</p>
-          <a className="section-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Falar no WhatsApp</span><ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a className="section-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Falar no WhatsApp</span></a>
         </div>
       </section>
 
@@ -232,7 +231,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="story-outro"><p>O seu evento já faz a parte difícil: reúne as pessoas certas. O <strong>sendmass</strong> entra para a conversa continuar depois.</p><a className="story-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Ver o sendmass no próximo evento</span><ArrowUpRight size={17} aria-hidden="true" /></a></div>
+        <div className="story-outro"><p>O seu evento já faz a parte difícil: reúne as pessoas certas. O <strong>sendmass</strong> entra para a conversa continuar depois.</p><a className="story-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Ver o sendmass no próximo evento</span></a></div>
       </section>
     </main>
   );

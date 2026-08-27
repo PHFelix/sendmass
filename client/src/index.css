@@ -151,3 +151,41 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-scene-image { animation: none; opacity: 0; transform: none; clip-path: none; }
   .hero-scene-image:first-child { opacity: 1; }
 }
+
+/* Revisão sendmass: cards arejados, fotos literais por etapa e CTAs pequenos com texto mais presente. */
+.hero-content-cta { min-height: 42px; padding: 0 16px; font-size: 13px; font-weight: 800; }
+.hero-cta svg, .section-cta svg, .story-cta svg { display: none; }
+.section-cta { min-height: 43px; padding: 0 16px; gap: 0; font-size: 13px; }
+.story-cta { min-height: 41px; padding: 0 15px; gap: 0; font-size: 12px; }
+.pain-card { width: min(28.2vw, 380px); min-height: 500px; }
+.pain-card img { height: 218px; }
+.pain-card-content { min-height: 277px; padding: 22px 23px 24px; }
+.pain-card-content p { font-size: 10px; letter-spacing: .14em; }
+.pain-card-content h3 { max-width: none; margin-top: 16px; font-family: Manrope, Arial, sans-serif; font-size: clamp(21px, 1.52vw, 25px); font-weight: 750; line-height: 1.14; letter-spacing: -.045em; }
+.pain-card-content span { max-width: none; margin-top: 18px; padding-top: 15px; color: #f3f6ff; font-size: 13px; font-weight: 500; line-height: 1.58; }
+.hero-scene-image:nth-child(1) { object-position: 52% center; }
+.hero-scene-image:nth-child(2) { object-position: 50% center; }
+.hero-scene-image:nth-child(3) { object-position: 53% center; }
+.hero-scene-image:nth-child(4) { object-position: 50% center; }
+@media (max-width: 800px) {
+  .hero-content { display: flex; flex-direction: column; align-items: center; padding: 34px 20px 18px; }
+  .hero-content h1, .hero-subheadline { text-align: center; }
+  .hero-subheadline { max-width: 350px; font-size: 14px; line-height: 1.56; }
+  .hero-content-cta { min-height: 40px; margin-top: 18px; padding: 0 15px; font-size: 12px; }
+  .feature-rail p { text-align: center; }
+  .pain-heading { text-align: center; }
+  .pain-heading > p:last-child { margin-right: auto; margin-left: auto; }
+  .pain-card { width: 78vw; min-height: 479px; }
+  .pain-card img { height: 224px; }
+  .pain-card-content { min-height: 250px; padding: 20px 21px 23px; }
+  .pain-card-content h3 { margin-top: 14px; font-size: 22px; line-height: 1.17; }
+  .pain-card-content span { margin-top: 15px; padding-top: 14px; font-size: 13px; line-height: 1.56; }
+  .pain-footer { align-items: center; text-align: center; }
+  .section-cta { min-height: 42px; font-size: 12px; }
+  .story-section { text-align: center; }
+  .story-number { margin-right: auto; margin-left: auto; }
+  .story-copy, .story-note { margin-right: auto; margin-left: auto; }
+  .story-mobile-image { height: auto; aspect-ratio: 4 / 3; margin-top: 26px; object-fit: cover; object-position: center; }
+  .story-outro { text-align: center; }
+  .story-cta { min-height: 41px; margin-right: auto; margin-left: auto; font-size: 12px; }
+}

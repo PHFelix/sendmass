@@ -102,3 +102,11 @@
 - [x] Aplicar sequência automática de quatro cenas com dissolução editorial, zoom sutil e movimento contínuo, sem cortes bruscos ou estética genérica.
 - [x] Manter headline e subheadline legíveis sobre todas as cenas por meio de enquadramento e camada de contraste discreta.
 - [x] Validar o carregamento, a transição e a primeira dobra em desktop e mobile.
+
+## Revisão visual sendmass — coerência e mobile
+
+- [x] Reorganizar a tipografia e o espaçamento dos cards da seção 2 para que título e descrição sejam lidos sem compressão.
+- [x] Trocar a primeira cena da hero por uma fotografia de sala cheia de participantes sentados com crachá e retirar pessoas/imagens inadequadas da sequência.
+- [x] Substituir as quatro imagens da seção 3 por fotografias únicas e de boa resolução que comprovem cada copy, sem repetir imagens da hero ou entre capítulos.
+- [x] Remover setas dos CTAs, elevar levemente o tamanho dos textos de ação e preservar a área visual compacta dos elementos.
+- [x] Fazer revisão integral da página móvel, garantindo centralização, proporção e ausência de cortes em textos, imagens, trilhos e CTAs.
