@@ -2,7 +2,7 @@
  * Direção: hero inspirada na BEWM — mídia profissional em tela cheia, navegação discreta,
  * hierarquia sans premium e um único ponto de ação. A seção 2 preserva o carrossel aprovado.
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 
 const whatsappUrl = "https://wa.me/5518998084440?text=Oi%2C%20Paulo.%20Quero%20entender%20como%20o%20SendFlow%20pode%20ajudar%20no%20meu%20pr%C3%B3ximo%20evento.";
@@ -40,8 +40,49 @@ const painCards = [
   },
 ];
 
+const storySteps = [
+  {
+    number: "01",
+    eyebrow: "Antes da porta abrir",
+    title: "A confirmação não pode morrer no print.",
+    copy: "Antes do evento começar, o time já precisa saber quem confirmou, quem sumiu e quem merece um lembrete sem parecer cobrança de boleto vencido.",
+    note: "Menos adivinhação. Mais gente certa na sala.",
+    src: "/manus-storage/sendflow-section3-checkin_d53bea01.jpeg",
+    alt: "Profissionais realizando credenciamento em evento corporativo",
+  },
+  {
+    number: "02",
+    eyebrow: "Durante o evento",
+    title: "Interesse bom aparece no detalhe.",
+    copy: "Pergunta feita, enquete respondida, participante ativo no grupo. É ali que alguém levanta a mão — só que sem tocar sino no palco.",
+    note: "Participação deixa de ser sensação e vira sinal.",
+    src: "/manus-storage/sendflow-section3-audience_3865638c.jpeg",
+    alt: "Participantes atentos a uma apresentação em um evento",
+  },
+  {
+    number: "03",
+    eyebrow: "Logo depois",
+    title: "O follow-up não pode esperar a ressaca da segunda.",
+    copy: "Nas primeiras horas depois do evento, a conversa ainda está quente. Se o time demora, vira aquele “vamos marcar” que vai morar no calendário do nunca.",
+    note: "Presença e intenção organizadas enquanto ainda importam.",
+    src: "/manus-storage/sendflow-section3-followup_d7503f40.jpeg",
+    alt: "Equipe discutindo dados e ações após uma reunião",
+  },
+  {
+    number: "04",
+    eyebrow: "Próxima edição",
+    title: "Comunidade boa vende antes do anúncio.",
+    copy: "Quando o relacionamento continua, a próxima edição não começa do zero. Começa com gente que já participou, respondeu, indicou e quer saber o que vem depois.",
+    note: "O evento vira relacionamento, não só data no calendário.",
+    src: "/manus-storage/sendflow-section3-community_b9605109.jpeg",
+    alt: "Profissionais conversando durante um momento de networking",
+  },
+];
+
 export default function Home() {
   const trailRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const storyRef = useRef<HTMLElement | null>(null);
+  const [activeStory, setActiveStory] = useState(0);
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -65,6 +106,23 @@ export default function Home() {
     return () => { window.removeEventListener("pointermove", move); window.cancelAnimationFrame(frame); };
   }, []);
 
+  useEffect(() => {
+    const root = storyRef.current;
+    if (!root) return;
+    const steps = Array.from(root.querySelectorAll<HTMLElement>("[data-story-step]"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const step = entry.target as HTMLElement;
+          if (entry.isIntersecting) setActiveStory(Number(step.dataset.storyStep));
+        });
+      },
+      { rootMargin: "-27% 0px -48% 0px", threshold: 0.06 },
+    );
+    steps.forEach((step) => observer.observe(step));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className="landing-root">
       <div className="cursor-snake" aria-hidden="true">
@@ -72,7 +130,11 @@ export default function Home() {
       </div>
 
       <section className="event-hero" id="inicio">
-        <img className="hero-background" src="/manus-storage/sendflow-hero-conference_50fe803c.jpeg" alt="" />
+        <div className="hero-media" aria-hidden="true">
+          <img className="hero-scene" src="/manus-storage/sendflow-hero-checkin_43db464d.jpeg" alt="" />
+          <img className="hero-scene" src="/manus-storage/sendflow-hero-conference_50fe803c.jpeg" alt="" />
+          <img className="hero-scene" src="/manus-storage/sendflow-hero-networking_bab0ad37.jpeg" alt="" />
+        </div>
         <div className="hero-shade" aria-hidden="true" />
 
         <header className="hero-nav">
@@ -83,15 +145,14 @@ export default function Home() {
         </header>
 
         <div className="hero-content">
-          <p className="hero-overline">Comunidades de evento no WhatsApp</p>
-          <h1>Você tem gente na base.<br />Só não sabe quem vale<br />chamar <strong>primeiro.</strong></h1>
-          <p className="hero-subheadline">O SendFlow mostra quem apareceu, quem se interessou e onde a conversa deve continuar.</p>
+          <h1>Quando o palco apaga,<br />sua melhor oportunidade<br />não pode apagar <strong>junto.</strong></h1>
+          <p className="hero-subheadline">O SendFlow transforma presença, participação e interesse em comunidade e próximas conversas — enquanto o evento ainda está vivo na cabeça.</p>
         </div>
 
         <div className="hero-footer">
           <a className="hero-cta hero-footer-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
             <MessageCircle size={18} aria-hidden="true" />
-            <span>Falar no WhatsApp</span>
+            <span>Quero ver o SendFlow em ação</span>
             <ArrowUpRight size={20} aria-hidden="true" />
           </a>
           <div className="feature-rail" aria-label="Funcionalidades públicas do SendFlow">
@@ -122,6 +183,48 @@ export default function Home() {
         <div className="pain-footer">
           <p>Se a operação já está cansada de cruzar lista, confirmação e conversa manualmente, a próxima edição pode começar diferente.</p>
           <a className="section-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><span>Falar no WhatsApp</span><ArrowUpRight size={18} aria-hidden="true" /></a>
+        </div>
+      </section>
+
+      <section className="story-section" ref={storyRef} id="como-funciona">
+        <div className="story-intro">
+          <p>O evento não termina na última foto</p>
+          <h2>Ele continua quando o time sabe<br />o que fazer <em>com quem apareceu.</em></h2>
+        </div>
+
+        <div className="story-layout">
+          <div className="story-copy-column">
+            {storySteps.map((step, index) => (
+              <article
+                className={`story-step ${activeStory === index ? "is-active" : ""}`}
+                data-story-step={index}
+                key={step.number}
+              >
+                <div className="story-number">{step.number}</div>
+                <div>
+                  <p className="story-eyebrow">{step.eyebrow}</p>
+                  <h3>{step.title}</h3>
+                  <p className="story-copy">{step.copy}</p>
+                  <p className="story-note">{step.note}</p>
+                </div>
+                <img className="story-mobile-image" src={step.src} alt={step.alt} />
+              </article>
+            ))}
+          </div>
+
+          <div className="story-visual-column" aria-live="polite">
+            <div className="story-visual-frame">
+              {storySteps.map((step, index) => (
+                <img
+                  key={step.number}
+                  className={`story-visual-image ${activeStory === index ? "is-active" : ""}`}
+                  src={step.src}
+                  alt={activeStory === index ? step.alt : ""}
+                />
+              ))}
+              <div className="story-visual-meta"><span>{storySteps[activeStory].number}</span><p>{storySteps[activeStory].eyebrow}</p></div>
+            </div>
+          </div>
         </div>
       </section>
     </main>

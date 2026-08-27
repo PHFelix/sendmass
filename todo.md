@@ -40,3 +40,23 @@
 - [x] Substituir as duas métricas fixas do rodapé da hero por um CTA de WhatsApp e pelo trilho de funcionalidades visível.
 - [x] Garantir que o CTA de rodapé use o link direto de conversa do WhatsApp do Paulo.
 - [x] Ajustar a hero mobile para não cortar texto, CTA, trilho ou fotografia; o trilho deve seguir acessível por rolagem horizontal contínua.
+
+## Nova refação — mídia real e mensagem de persona
+
+- [ ] Apagar a headline atual e o rótulo “a dor não é falta de inscrito”; não reaproveitar essa formulação.
+- [ ] Reconstruir a hero com uma situação real de evento que mostre dor ou desejo do lead em vez de foto de plateia sem narrativa.
+- [ ] Usar vídeo full-screen de evento ou transições automáticas entre fotos profissionais de credenciamento, no-show e pós-evento.
+- [ ] Manter uma headline e uma subheadline que nasçam de linguagem de persona verificável, não de uma hipótese genérica.
+- [ ] Subir headline e subheadline e exibir o carrossel contínuo de funcionalidades dentro da primeira dobra.
+- [ ] Restaurar o CTA “Quero ver o SendFlow em ação” no rodapé, conectado diretamente ao WhatsApp do Paulo.
+- [ ] Remover qualquer botão, navegação, rótulo ou forma que não esteja no briefing do usuário.
+- [ ] Garantir que desktop e mobile tenham proporção, legibilidade e nenhum conteúdo indevidamente cortado.
+
+## Seção 3 — narrativa visual na rolagem
+
+- [x] Criar quatro cenas de evento ancoradas no estudo de persona: mobilização, presença, participação e continuidade pós-evento.
+- [x] Escrever textos curtos que mostrem o desejo concreto do organizador em cada cena, sem rótulos genéricos de dor.
+- [x] Usar uma imagem profissional específica para cada texto.
+- [x] Exibir texto à esquerda e imagem à direita em desktop, mantendo a imagem fixa e alternando a cena conforme a rolagem.
+- [x] Adaptar o comportamento para mobile sem sobreposição, corte de texto ou imagem fora de proporção.
+- [x] Manter a seção como extensão da narrativa visual, não como grade de cards SaaS.
