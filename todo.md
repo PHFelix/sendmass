@@ -20,3 +20,14 @@
 - [x] Adicionar CTA visível no rodapé da hero e fazer todos os CTAs abrirem a conversa direta em `https://wa.me/5518998084440`.
 - [x] Colocar dentro da hero um carrossel contínuo de funcionalidades públicas do SendFlow, separado do carrossel de dores da seção 2.
 - [x] Manter o rastro do cursor em desktop e fazer as animações da hero trabalharem com precisão e discrição.
+
+## Refação fiel da hero — critérios inegociáveis
+
+- [x] Descartar totalmente a hero gráfica abstrata atual, incluindo discos, anéis, linhas e selo amarelo.
+- [x] Usar uma fotografia ou vídeo profissional de evento como mídia de fundo full-screen, cobrindo 100% da hero.
+- [x] Recriar a lógica de composição e sobriedade da referência BEWM Capital, sem copiar marca ou texto dela.
+- [x] Usar uma família tipográfica de aparência premium e reduzir a escala da headline para uma leitura elegante, não gritante.
+- [x] Substituir a headline atual por uma frase tirada do discurso literal da persona, com subheadline curta e objetiva.
+- [x] Remover o botão “ver as dores” e qualquer rótulo, slogan ou forma não solicitada.
+- [x] Manter somente CTA direto ao WhatsApp no formato `https://wa.me/5518998084440`, sem tela intermediária da página.
+- [x] Preservar o carrossel de dores da seção 2, sem alterar sua estrutura aprovada.
