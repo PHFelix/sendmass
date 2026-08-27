@@ -27,3 +27,11 @@ Uma busca direta no Pexels identificou ao menos duas fotos descritas pela própr
 Foram revisadas duas imagens da série brasileira em proporção 16:9: a primeira mostra o palestrante em um palco de conferência e a segunda mostra palestrante e plateia em espaço de evento com iluminação azul. Ambas são fotografias documentais, retratam um evento brasileiro e preservam espaço lateral para a copy da hero.
 
 As duas imagens seguintes da mesma série foram revisadas. O close do palestrante pode ser usado apenas como cena de apoio; o enquadramento que corta a cabeça do palestrante foi descartado por não funcionar como hero. A sequência final precisa alternar palco, plateia e comunidade, sem quatro variações do mesmo enquadramento.
+
+Para a revisão seguinte, foram aprovadas como direções de mídia uma plateia ampla em auditório com iluminação azul e uma cena horizontal de bastidor com um homem e uma mulher revisando mapas/planejamento em mesa. A cena de bastidor não usa celular em primeiro plano. Ainda faltam duas fotos de eventos com público em espaços visualmente distintos para fechar a sequência.
+
+Outras duas cenas de auditório foram avaliadas e rejeitadas para não repetir o ambiente de plateia azul. A seleção final busca variedade concreta: um auditório com público, uma feira/exposição com circulação e um encontro de networking, além do bastidor de planejamento.
+
+Uma feira comercial ampla foi avaliada, mas será usada somente se não expuser marcas ou textos de terceiros após o enquadramento. Uma plateia em espaço de exposição, com iluminação azul e laranja, foi aprovada como cenário de evento distinto porque mostra presença qualificada e credenciais visíveis, mantendo espaço negativo para a headline.
+
+Uma imagem de networking com aparência de festa foi descartada. Em seu lugar, foi aprovada uma cena de networking profissional em pé, com participantes identificados por credenciais e em conversa durante a pausa do evento. Esta cena oferece um terceiro ambiente, visualmente distinto do auditório e da plateia em espaço de exposição.

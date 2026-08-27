@@ -131,3 +131,12 @@
 - [x] Selecionar quatro fotos documentais de eventos brasileiros, com pessoas, cenário e linguagem visual compatíveis com o mercado local.
 - [x] Substituir integralmente a sequência comercial genérica atual, preservando somente a composição, os controles e a transição já aprovados.
 - [x] Confirmar no desktop e no mobile que a hero comunica um evento brasileiro profissional sem casal ou imagem com aparência gerada.
+
+## Hero sendmass — cenas distintas e acabamento BEWM
+
+- [x] Substituir a sequência atual de fotos de palco por três eventos reais em cenários distintos, todos com público presente.
+- [x] Selecionar uma quarta foto documental de bastidor com um homem e uma mulher organizando o evento, sem celular em primeiro plano.
+- [x] Remover a linha horizontal que separa a navegação do conteúdo da hero.
+- [x] Simplificar o rodapé da hero com aparência discreta inspirada na referência BEWM, sem CTA destacado como elemento grande.
+- [x] Aplicar zoom leve nos cards da seção 2 ao hover, respeitando movimento reduzido e dispositivos touch.
+- [x] Revisar novamente desktop e mobile e repetir a auditoria de desempenho após a atualização.

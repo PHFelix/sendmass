@@ -16,10 +16,10 @@ const sendmassFeatures = [
 ];
 
 const heroScenes = [
-  "/manus-storage/01-organizacao-brasil_2df722a5.jpg",
-  "/manus-storage/02-plateia-brasil_e9631eaa.jpg",
-  "/manus-storage/03-palco-brasil_a34d01b4.jpg",
-  "/manus-storage/04-comunidade-brasil_1c83ed61.jpg",
+  "/manus-storage/01-plateia-auditorio_c1afaaf1.jpg",
+  "/manus-storage/02-evento-exposicao_ea886cfa.jpg",
+  "/manus-storage/03-networking_2fe8e904.jpg",
+  "/manus-storage/04-bastidores-planejamento_9ca49b67.jpg",
 ];
 
 const painCards = [
