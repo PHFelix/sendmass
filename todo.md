@@ -140,3 +140,11 @@
 - [x] Simplificar o rodapé da hero com aparência discreta inspirada na referência BEWM, sem CTA destacado como elemento grande.
 - [x] Aplicar zoom leve nos cards da seção 2 ao hover, respeitando movimento reduzido e dispositivos touch.
 - [x] Revisar novamente desktop e mobile e repetir a auditoria de desempenho após a atualização.
+
+## Reconstrução mobile sendmass — hero, carrosséis e narrativa
+
+- [x] Reposicionar headline, subheadline e CTA da hero em alinhamento esquerdo, sem centralização ou perda de hierarquia.
+- [x] Manter o trilho de funcionalidades dentro da primeira dobra mobile e torná-lo visível e navegável por toque.
+- [x] Tornar o carrossel da seção 2 navegável por gesto de arraste horizontal, preservando a animação contínua sem bloquear a rolagem vertical.
+- [x] Adaptar a narrativa da seção 3 para que a rolagem vertical no celular atualize a imagem relacionada ao capítulo ativo.
+- [x] Validar em celular a ausência de texto cortado, mídia comprimida, centralização indevida e gestos bloqueados.

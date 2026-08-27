@@ -88,12 +88,47 @@ const storySteps = [
 export default function Home() {
   const trailRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const storyRef = useRef<HTMLElement | null>(null);
+  const featureRailRef = useRef<HTMLDivElement | null>(null);
+  const painRailRef = useRef<HTMLDivElement | null>(null);
   const [activeStory, setActiveStory] = useState(0);
   const [heroSequenceReady, setHeroSequenceReady] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setHeroSequenceReady(true), 1400);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 800px)").matches) return;
+    const rails = [featureRailRef.current, painRailRef.current].filter(Boolean) as HTMLDivElement[];
+    let isTouching = false;
+    let frame = 0;
+    const pause = () => { isTouching = true; };
+    const resume = () => { isTouching = false; };
+    const advance = () => {
+      if (!isTouching) {
+        rails.forEach((rail) => {
+          const restartAt = rail.scrollWidth / 2;
+          if (restartAt > rail.clientWidth && rail.scrollLeft >= restartAt) rail.scrollLeft -= restartAt;
+          else rail.scrollLeft += 0.28;
+        });
+      }
+      frame = window.requestAnimationFrame(advance);
+    };
+    rails.forEach((rail) => {
+      rail.addEventListener("touchstart", pause, { passive: true });
+      rail.addEventListener("touchend", resume, { passive: true });
+      rail.addEventListener("touchcancel", resume, { passive: true });
+    });
+    frame = window.requestAnimationFrame(advance);
+    return () => {
+      rails.forEach((rail) => {
+        rail.removeEventListener("touchstart", pause);
+        rail.removeEventListener("touchend", resume);
+        rail.removeEventListener("touchcancel", resume);
+      });
+      window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -171,7 +206,7 @@ export default function Home() {
         </div>
 
         <div className="hero-footer">
-          <div className="feature-rail" aria-label="Funcionalidades públicas do sendmass">
+          <div className="feature-rail" ref={featureRailRef} aria-label="Funcionalidades públicas do sendmass">
             <p>o <strong>sendmass</strong> ajuda com</p>
             <div className="feature-track">
               {[...sendmassFeatures, ...sendmassFeatures].map((feature, index) => <span key={`${feature}-${index}`}><b>•</b>{feature}</span>)}
@@ -186,7 +221,7 @@ export default function Home() {
           <h2>Quando a conversa esfria,<br /><em>a próxima edição começa do zero.</em></h2>
           <p>O produtor já sabe fazer o evento acontecer. O que escapa é saber quem veio de verdade e com quem falar enquanto o evento ainda está vivo na cabeça.</p>
         </div>
-        <div className="marquee-frame" aria-label="Carrossel contínuo de dores do público de eventos">
+        <div className="marquee-frame" ref={painRailRef} aria-label="Carrossel contínuo de dores do público de eventos">
           <div className="marquee-track">
             {[...painCards, ...painCards].map((card, index) => (
               <article className="pain-card" key={`${card.tag}-${index}`} aria-hidden={index >= painCards.length}>

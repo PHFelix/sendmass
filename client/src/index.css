@@ -225,3 +225,33 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-scene-image:nth-child(3) { object-position: 61% center; }
   .hero-scene-image:nth-child(4) { object-position: 60% center; }
 }
+
+/* Reconstrução mobile sendmass: hierarquia editorial à esquerda, carrosséis reais por toque e narrativa visual sincronizada. */
+@media (max-width: 800px) {
+  .event-hero { min-height: 100svh; }
+  .hero-content { display: block; max-width: 430px; padding: 35px 20px 19px; }
+  .hero-content h1, .hero-subheadline { max-width: 340px; text-align: left; text-wrap: pretty; }
+  .hero-content h1 { font-size: clamp(2.3rem, 11vw, 3.25rem); line-height: 1.02; }
+  .hero-subheadline { margin-top: 16px; font-size: 14px; line-height: 1.5; }
+  .hero-content-cta { margin-top: 18px; }
+  .hero-footer { min-height: 86px; margin-top: auto; background: rgba(4,11,23,.75); backdrop-filter: blur(7px); }
+  .feature-rail { width: 100%; min-height: 86px; overflow-x: auto; overflow-y: hidden; padding: 13px 0 13px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .feature-rail::-webkit-scrollbar, .marquee-frame::-webkit-scrollbar { display: none; }
+  .feature-rail p { margin-bottom: 8px; text-align: left; }
+  .feature-track { width: max-content; padding-right: 20px; animation: none; transform: none !important; }
+  .feature-track span { min-height: 29px; scroll-snap-align: start; }
+  .marquee-frame { overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .marquee-track { width: max-content; padding: 0 20px; animation: none; transform: none !important; }
+  .pain-card { width: min(82vw, 330px); flex: 0 0 auto; scroll-snap-align: start; }
+  .pain-section { overflow: hidden; }
+  .story-section { text-align: left; }
+  .story-layout { display: flex; flex-direction: column; gap: 0; }
+  .story-visual-column { position: sticky; top: 0; z-index: 4; display: block; order: -1; width: calc(100% + 40px); height: 236px; margin: 0 -20px 38px; }
+  .story-visual-frame { height: 100%; }
+  .story-visual-meta { min-width: 118px; padding: 9px 12px; }
+  .story-mobile-image { display: none; }
+  .story-step { min-height: 420px; padding: 0 0 58px; }
+  .story-number, .story-copy, .story-note { margin-right: 0; margin-left: 0; }
+  .story-outro { text-align: left; }
+  .story-cta { margin-right: 0; margin-left: 0; }
+}
