@@ -1,26 +1,19 @@
 /**
- * Direção: Blue Signal — hero full-bleed de eventos, azul dominante, amarelo para decisão,
- * vermelho para tensão. Só existem hero e trilho contínuo de dores; tipografia editorial e cursor em rastro.
+ * Direção: Blue Signal — hero abstrata e editorial, azul dominante, amarelo para ação,
+ * vermelho apenas para tensão. A página mostra hero + carrossel de dores, com cursor em rastro no desktop.
  */
-import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ArrowDownRight, ArrowUpRight, MessageCircle } from "lucide-react";
 
-const heroScenes = [
-  {
-    src: "/manus-storage/sendflow-events-hero_b8b35a16.jpg",
-    alt: "Público conversando em um evento corporativo brasileiro iluminado por azul e vermelho",
-    label: "A sala cheia é só o começo",
-  },
-  {
-    src: "/manus-storage/sendflow-hero-networking-blue_5d2668d3.jpg",
-    alt: "Profissionais fazendo networking em um evento corporativo com luzes azuis",
-    label: "A conversa continua quando o evento acaba",
-  },
-  {
-    src: "/manus-storage/sendflow-hero-stage-blue_a700aa11.jpg",
-    alt: "Produtora observa um auditório cheio antes de uma palestra",
-    label: "Presença é mais do que confirmação",
-  },
+const whatsappUrl = "https://wa.me/5518998084440?text=Oi%2C%20Paulo.%20Quero%20entender%20como%20o%20SendFlow%20pode%20ajudar%20no%20meu%20pr%C3%B3ximo%20evento.";
+
+const sendflowFeatures = [
+  "grupos e comunidades",
+  "criação automática de grupos",
+  "mensagens e agendamentos",
+  "enquetes em tempo real",
+  "lead scoring",
+  "listas exportáveis",
 ];
 
 const painCards = [
@@ -48,17 +41,7 @@ const painCards = [
 ];
 
 export default function Home() {
-  const [activeScene, setActiveScene] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const trailRefs = useRef<(HTMLSpanElement | null)[]>([]);
-
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = window.setInterval(() => {
-      setActiveScene((scene) => (scene + 1) % heroScenes.length);
-    }, 4800);
-    return () => window.clearInterval(timer);
-  }, [isPaused]);
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -76,10 +59,10 @@ export default function Home() {
     const animate = () => {
       positions.forEach((position, index) => {
         const leader = index === 0 ? target : positions[index - 1];
-        const speed = index === 0 ? 0.31 : 0.19;
+        const speed = index === 0 ? 0.3 : 0.18;
         position.x += (leader.x - position.x) * speed;
         position.y += (leader.y - position.y) * speed;
-        const scale = 1 - index * 0.06;
+        const scale = 1 - index * 0.065;
         trail[index].style.transform = `translate3d(${position.x}px, ${position.y}px, 0) translate(-50%, -50%) scale(${scale})`;
       });
       frame = window.requestAnimationFrame(animate);
@@ -101,13 +84,18 @@ export default function Home() {
         ))}
       </div>
 
-      <section className="event-hero" id="inicio" onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
-        <div className="scene-stack" aria-live="polite">
-          {heroScenes.map((scene, index) => (
-            <figure className={`hero-scene ${index === activeScene ? "is-active" : ""}`} key={scene.src}>
-              <img src={scene.src} alt={scene.alt} />
-            </figure>
-          ))}
+      <section className="event-hero" id="inicio">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-visual" aria-hidden="true">
+          <div className="visual-disc disc-blue" />
+          <div className="visual-disc disc-black" />
+          <div className="visual-ring ring-one" />
+          <div className="visual-ring ring-two" />
+          <div className="visual-line line-one" />
+          <div className="visual-line line-two" />
+          <div className="visual-pip pip-yellow" />
+          <div className="visual-pip pip-red" />
+          <div className="visual-label">presença<br />com contexto</div>
         </div>
 
         <header className="hero-nav">
@@ -115,29 +103,33 @@ export default function Home() {
             <span className="wordmark-mark" aria-hidden="true"><i /><i /><i /></span>
             <span>sendflow</span>
           </a>
-          <div className="nav-microcopy">comunidades que seguem<br />depois do evento</div>
+          <div className="nav-microcopy">comunidade · presença · retorno</div>
           <a href="#dores" className="nav-scroll">ver as dores <ArrowDownRight size={17} aria-hidden="true" /></a>
         </header>
 
         <div className="hero-copy">
           <p className="eyebrow"><span /> para quem organiza eventos recorrentes</p>
-          <h1>Antes de pedir<br />300 coffees,<br />você precisa saber<br />quem realmente vem.</h1>
-          <p className="hero-subheadline">Confirmar não é aparecer.</p>
-          <p className="hero-detail">E quem aparece não pode virar um nome perdido na planilha na segunda. O SendFlow organiza a conversa antes, durante e logo depois do evento.</p>
-          <a className="hero-cta" href="https://sendflow.com.br/#planos" target="_blank" rel="noreferrer">
-            <span>Quero ver o SendFlow em ação</span><ArrowUpRight size={20} aria-hidden="true" />
-          </a>
+          <h1>Quem apareceu<br />não pode virar<br /><em>planilha.</em></h1>
+          <p className="hero-subheadline">O SendFlow organiza presença, interesse e a próxima conversa.</p>
+          <p className="hero-detail">Grupo, lembrete, enquete e sinais de engajamento no mesmo fluxo. Para o seu time não virar investigador de print em pleno credenciamento.</p>
         </div>
 
-        <div className="hero-bottom">
-          <div className="scene-controls" aria-label="Cenas da hero">
-            {heroScenes.map((scene, index) => (
-              <button key={scene.label} className={index === activeScene ? "is-active" : ""} onClick={() => setActiveScene(index)} aria-label={`Mostrar cena ${index + 1}: ${scene.label}`}>
-                <b>0{index + 1}</b><span>{scene.label}</span>
-              </button>
-            ))}
+        <div className="hero-footer">
+          <a className="hero-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
+            <MessageCircle size={18} aria-hidden="true" />
+            <span>Falar no WhatsApp</span>
+            <ArrowUpRight size={20} aria-hidden="true" />
+          </a>
+          <div className="feature-rail" aria-label="Funcionalidades públicas do SendFlow">
+            <p>o SendFlow cuida de</p>
+            <div className="feature-window">
+              <div className="feature-track">
+                {[...sendflowFeatures, ...sendflowFeatures].map((feature, index) => (
+                  <span key={`${feature}-${index}`}><b>✦</b>{feature}</span>
+                ))}
+              </div>
+            </div>
           </div>
-          <p className="hero-aside">role ou mexa o mouse.<br />a página também responde.</p>
         </div>
       </section>
 
@@ -163,10 +155,11 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="pain-footnote">
-          <span>passa o mouse para pausar</span>
-          <i />
-          <span>arrasta para pensar melhor</span>
+        <div className="pain-footer">
+          <p>Se a operação já está cansada de cruzar lista, confirmação e conversa manualmente, a próxima edição pode começar diferente.</p>
+          <a className="section-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
+            <span>Falar no WhatsApp</span><ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
       </section>
     </main>

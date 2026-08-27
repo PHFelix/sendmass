@@ -9,3 +9,14 @@
 - [x] Substituir o cursor orbital por rastro segmentado que segue o mouse, com comportamento inspirado em uma cobra e sem interferir em acessibilidade.
 - [x] Revisar a copy usando somente a dor priorizada no estudo de persona: incerteza entre confirmação, presença e follow-up pós-evento.
 - [x] Validar visualmente em desktop e celular antes de entregar.
+
+## Correção da hero — requisitos obrigatórios
+
+- [x] Remover toda fotografia e toda troca de foto como fundo da hero.
+- [x] Usar fundo visual abstrato e animado, sem mídia fotográfica competindo com a mensagem.
+- [x] Reduzir o título para uma escala de leitura premium, com no máximo três linhas no desktop.
+- [x] Incluir uma subheadline curta que completa a dor e a proposta de valor.
+- [x] Remover a frase “role ou mexa o mouse. a página também responde.”
+- [x] Adicionar CTA visível no rodapé da hero e fazer todos os CTAs abrirem a conversa direta em `https://wa.me/5518998084440`.
+- [x] Colocar dentro da hero um carrossel contínuo de funcionalidades públicas do SendFlow, separado do carrossel de dores da seção 2.
+- [x] Manter o rastro do cursor em desktop e fazer as animações da hero trabalharem com precisão e discrição.
