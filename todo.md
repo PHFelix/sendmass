@@ -148,3 +148,10 @@
 - [x] Tornar o carrossel da seção 2 navegável por gesto de arraste horizontal, preservando a animação contínua sem bloquear a rolagem vertical.
 - [x] Adaptar a narrativa da seção 3 para que a rolagem vertical no celular atualize a imagem relacionada ao capítulo ativo.
 - [x] Validar em celular a ausência de texto cortado, mídia comprimida, centralização indevida e gestos bloqueados.
+
+## Correção mobile sendmass — cadência e escala
+
+- [x] Tornar visível a transição automática entre as quatro fotos da hero também no celular.
+- [x] Reduzir a largura e a altura dos cards da seção 2 na viewport móvel para uma proporção mais equilibrada.
+- [x] Restaurar o movimento contínuo do carrossel da seção 2 no mobile, mantendo o arraste manual disponível.
+- [x] Validar em celular a troca das cenas, o ciclo contínuo dos cards e a ausência de cortes após o ajuste.

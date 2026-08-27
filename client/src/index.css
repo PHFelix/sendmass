@@ -255,3 +255,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .story-outro { text-align: left; }
   .story-cta { margin-right: 0; margin-left: 0; }
 }
+
+/* Correção mobile sendmass: transição de hero acionada por estado e cards menores, com trilho que volta a avançar após o toque. */
+.hero-scene-image { opacity: 0; transform: scale(1.045); clip-path: none; animation: none; transition: opacity .72s cubic-bezier(.23,1,.32,1), transform 4.4s cubic-bezier(.23,1,.32,1); }
+.hero-scene-image:nth-child(n) { animation-delay: 0s; }
+.hero-scene-image.is-active { opacity: 1; transform: scale(1.01); }
+.hero-media::after { display: none; }
+@media (max-width: 800px) {
+  .hero-scene-image { transition-duration: .68s, 4.4s; }
+  .marquee-frame { scroll-snap-type: none; }
+  .marquee-track { gap: 12px; padding-right: 20px; }
+  .pain-card { width: min(68vw, 270px); min-height: 410px; }
+  .pain-card img { height: 180px; }
+  .pain-card-content { min-height: 225px; padding: 17px 17px 19px; }
+  .pain-card-content h3 { margin-top: 12px; font-size: 20px; line-height: 1.13; }
+  .pain-card-content span { margin-top: 12px; padding-top: 12px; font-size: 12px; line-height: 1.48; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene-image { transition: none; }
+}

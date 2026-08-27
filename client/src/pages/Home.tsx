@@ -91,11 +91,14 @@ export default function Home() {
   const featureRailRef = useRef<HTMLDivElement | null>(null);
   const painRailRef = useRef<HTMLDivElement | null>(null);
   const [activeStory, setActiveStory] = useState(0);
-  const [heroSequenceReady, setHeroSequenceReady] = useState(false);
+  const [activeHeroScene, setActiveHeroScene] = useState(0);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setHeroSequenceReady(true), 1400);
-    return () => window.clearTimeout(timer);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setActiveHeroScene((current) => (current + 1) % heroScenes.length);
+    }, 4400);
+    return () => window.clearInterval(timer);
   }, []);
 
   useEffect(() => {
@@ -103,15 +106,26 @@ export default function Home() {
     const rails = [featureRailRef.current, painRailRef.current].filter(Boolean) as HTMLDivElement[];
     let isTouching = false;
     let frame = 0;
+    let lastFrame = 0;
+    let pixelCarry = 0;
+    let resumeTimer = 0;
     const pause = () => { isTouching = true; };
-    const resume = () => { isTouching = false; };
-    const advance = () => {
+    const resume = () => {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => { isTouching = false; }, 600);
+    };
+    const advance = (now: number) => {
+      const elapsed = Math.min(now - lastFrame, 64);
+      lastFrame = now;
       if (!isTouching) {
+        pixelCarry += elapsed * 0.035;
+        const shift = Math.floor(pixelCarry);
         rails.forEach((rail) => {
           const restartAt = rail.scrollWidth / 2;
           if (restartAt > rail.clientWidth && rail.scrollLeft >= restartAt) rail.scrollLeft -= restartAt;
-          else rail.scrollLeft += 0.28;
+          else if (shift > 0) rail.scrollLeft += shift;
         });
+        if (shift > 0) pixelCarry -= shift;
       }
       frame = window.requestAnimationFrame(advance);
     };
@@ -128,6 +142,7 @@ export default function Home() {
         rail.removeEventListener("touchcancel", resume);
       });
       window.cancelAnimationFrame(frame);
+      window.clearTimeout(resumeTimer);
     };
   }, []);
 
@@ -183,7 +198,7 @@ export default function Home() {
 
       <section className="event-hero" id="inicio">
         <div className="hero-media" aria-hidden="true">
-          {heroScenes.map((src, index) => <img className="hero-scene-image" src={index === 0 || heroSequenceReady ? src : undefined} alt="" key={src} fetchPriority={index === 0 ? "high" : "low"} loading={index === 0 ? "eager" : "lazy"} decoding="async" />)}
+          {heroScenes.map((src, index) => <img className={`hero-scene-image ${activeHeroScene === index ? "is-active" : ""}`} src={src} alt="" key={src} fetchPriority={index === 0 ? "high" : "low"} loading="eager" decoding="async" />)}
         </div>
         <div className="hero-shade" aria-hidden="true" />
 
