@@ -155,3 +155,10 @@
 - [x] Reduzir a largura e a altura dos cards da seção 2 na viewport móvel para uma proporção mais equilibrada.
 - [x] Restaurar o movimento contínuo do carrossel da seção 2 no mobile, mantendo o arraste manual disponível.
 - [x] Validar em celular a troca das cenas, o ciclo contínuo dos cards e a ausência de cortes após o ajuste.
+
+## Refinamento mobile sendmass — hero e narrativa
+
+- [x] Corrigir a troca automática das quatro fotos da hero no navegador móvel real, sem depender de temporizador de JavaScript em segundo plano.
+- [x] Baixar levemente headline, subheadline, CTA e trilho da primeira dobra mobile, preservando o alinhamento à esquerda.
+- [x] Inserir uma transição editorial suave na troca da imagem sticky da seção 3 no mobile.
+- [x] Validar as transições e a ausência de corte em telas de 390 px e 320 px antes do novo checkpoint.

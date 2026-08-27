@@ -91,15 +91,6 @@ export default function Home() {
   const featureRailRef = useRef<HTMLDivElement | null>(null);
   const painRailRef = useRef<HTMLDivElement | null>(null);
   const [activeStory, setActiveStory] = useState(0);
-  const [activeHeroScene, setActiveHeroScene] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setActiveHeroScene((current) => (current + 1) % heroScenes.length);
-    }, 4400);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     if (!window.matchMedia("(max-width: 800px)").matches) return;
@@ -198,7 +189,7 @@ export default function Home() {
 
       <section className="event-hero" id="inicio">
         <div className="hero-media" aria-hidden="true">
-          {heroScenes.map((src, index) => <img className={`hero-scene-image ${activeHeroScene === index ? "is-active" : ""}`} src={src} alt="" key={src} fetchPriority={index === 0 ? "high" : "low"} loading="eager" decoding="async" />)}
+          {heroScenes.map((src, index) => <img className="hero-scene-image" src={src} alt="" key={src} fetchPriority={index === 0 ? "high" : "low"} loading="eager" decoding="async" />)}
         </div>
         <div className="hero-shade" aria-hidden="true" />
 
