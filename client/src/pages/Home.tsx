@@ -84,19 +84,18 @@ export default function Home() {
 
         <div className="hero-content">
           <p className="hero-overline">Comunidades de evento no WhatsApp</p>
-          <h1>Uma sala cheia não resolve<br />se você perde a conversa <strong>depois.</strong></h1>
-          <p className="hero-subheadline">O SendFlow mantém presença, interesse e a próxima conversa no mesmo lugar.</p>
-          <a className="hero-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
+          <h1>Você tem gente na base.<br />Só não sabe quem vale<br />chamar <strong>primeiro.</strong></h1>
+          <p className="hero-subheadline">O SendFlow mostra quem apareceu, quem se interessou e onde a conversa deve continuar.</p>
+        </div>
+
+        <div className="hero-footer">
+          <a className="hero-cta hero-footer-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
             <MessageCircle size={18} aria-hidden="true" />
             <span>Falar no WhatsApp</span>
             <ArrowUpRight size={20} aria-hidden="true" />
           </a>
-        </div>
-
-        <div className="hero-footer">
-          <div className="hero-metric"><b>Grupos</b><span>e Comunidades</span></div>
-          <div className="hero-metric"><b>Lead</b><span>Scoring</span></div>
           <div className="feature-rail" aria-label="Funcionalidades públicas do SendFlow">
+            <p>o SendFlow cuida de</p>
             <div className="feature-track">
               {[...sendflowFeatures, ...sendflowFeatures].map((feature, index) => <span key={`${feature}-${index}`}><b>•</b>{feature}</span>)}
             </div>

@@ -31,3 +31,12 @@
 - [x] Remover o botão “ver as dores” e qualquer rótulo, slogan ou forma não solicitada.
 - [x] Manter somente CTA direto ao WhatsApp no formato `https://wa.me/5518998084440`, sem tela intermediária da página.
 - [x] Preservar o carrossel de dores da seção 2, sem alterar sua estrutura aprovada.
+
+## Ajuste de dor, primeira dobra e mobile
+
+- [x] Trocar a headline pela dor literal: evento acaba, listas ficam soltas e o time não sabe quem apareceu, quem se interessou e com quem falar primeiro.
+- [x] Manter uma subheadline de uma única frase, menor que o título e focada no benefício direto.
+- [x] Subir o bloco de copy para abrir espaço visual ao trilho contínuo de funcionalidades na primeira dobra desktop.
+- [x] Substituir as duas métricas fixas do rodapé da hero por um CTA de WhatsApp e pelo trilho de funcionalidades visível.
+- [x] Garantir que o CTA de rodapé use o link direto de conversa do WhatsApp do Paulo.
+- [x] Ajustar a hero mobile para não cortar texto, CTA, trilho ou fotografia; o trilho deve seguir acessível por rolagem horizontal contínua.
